@@ -280,7 +280,8 @@ document.querySelectorAll('[data-tab]').forEach(el => {
 
 /* ---------- INDICADOR ABIERTO/CERRADO EN VIVO
    Verificado en Google Maps el 08-09-2026: Lun-Vie 8:00-20:00,
-   Sábado cerrado, Domingo 10:00-19:00. ---------- */
+   Sábado cerrado, Domingo 10:00-19:00. 02-10-2026: domingo según su
+   bio de Instagram, 09:00-18:00. ---------- */
 function updateOpenStatus(dotId, textId){
   const dot = document.getElementById(dotId);
   const text = document.getElementById(textId);
@@ -290,7 +291,7 @@ function updateOpenStatus(dotId, textId){
   const minutes = now.getHours()*60 + now.getMinutes();
   let isOpen = false;
   if(day >= 1 && day <= 5){ isOpen = minutes >= (8*60) && minutes < (20*60); }
-  else if(day === 0){ isOpen = minutes >= (10*60) && minutes < (19*60); }
+  else if(day === 0){ isOpen = minutes >= (9*60) && minutes < (18*60); }   // bio: Do-Fer 09:00-18:00
   text.textContent = isOpen ? 'Abierto ahora' : 'Cerrado ahora';
   dot.classList.toggle('closed', !isOpen);
 }
